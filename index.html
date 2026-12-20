@@ -1,0 +1,749 @@
+<title>Catatan RH</title>
+<meta name="claude:search" content="Situs pribadi bernama Catatan RH untuk mencatat perjalanan dan perkembangan. Satu halaman umum berisi beranda, tentang, dan kontak, ditambah halaman tulisan, portofolio, dan linimasa perjalanan. Tampilan hangat dengan warna beige, krem, dan cokelat muda. Mirip blog pribadi, jurnal digital, atau website portofolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
+<style>
+/* ============================================================
+   CATATAN RH
+   Konsep: buku catatan hangat. Alas beige, lembar krem, penanda
+   cokelat muda seperti stabilo. Halaman umum mengalir ke bawah;
+   Writings, Portofolio, Journey memakai proporsi emas 1 : 1,618.
+   Font: Bricolage Grotesque, Plus Jakarta Sans, Caveat
+   (ketiganya berlisensi SIL OFL, aman untuk penggunaan komersial).
+   ============================================================ */
+:root{
+  --base:#E9D8C5;    /* 60%  warm beige: alas halaman */
+  --paper:#F8F5F0;   /* 30%  soft cream: area konten */
+  --accent:#A8876B;  /* 10%  muted brown: aksen */
+  --ink:#292824;     /* charcoal: teks */
+  --ink-soft:#57524a;
+  --line:rgba(41,40,36,.16);
+  --tint:rgba(168,135,107,.2);
+
+  --f-display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+
+  /* proporsi emas */
+  --phi:1.618;
+  --sp-1:8px; --sp-2:13px; --sp-3:21px; --sp-4:34px; --sp-5:55px; --sp-6:89px;
+  --t-0:1rem; --t-1:1.618rem; --t-2:2.618rem; --t-3:4.236rem;
+  --radius:13px; --radius-lg:21px;
+  --wrap:1100px;
+  --head-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--base);color:var(--ink);font:400 1rem/1.618 var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+ul,ol,dl,dd{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.view{outline:none}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--base)}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--base);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--head-h)}
+.brand{display:inline-flex;align-items:center;gap:var(--sp-2);text-decoration:none;font:700 1.15rem/1 var(--f-display)}
+.mono{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--base);font:700 .8rem/1 var(--f-display);letter-spacing:.02em}
+.nav{display:flex;gap:5px}
+.nav a{position:relative;padding:8px 13px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--ink-soft);transition:background .2s,color .2s}
+.nav a:hover{color:var(--ink);background:rgba(248,245,240,.6)}
+.nav a[aria-current="page"]{background:var(--paper);color:var(--ink)}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;border-radius:2px;background:var(--accent)}
+.menu-btn{display:none;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:600;font-size:.9rem;cursor:pointer}
+.notice{background:var(--tint);border-bottom:1px solid var(--line);font-size:.85rem}
+.notice .wrap{padding-block:8px}
+
+/* ---------- elemen umum ---------- */
+.sec{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--head-h) + 13px)}
+.section{padding-block:var(--sp-6)}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--sp-1);font:700 .75rem/1.4 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.card{background:var(--paper);border-radius:var(--radius-lg);padding:var(--sp-4)}
+.chip{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--tint);font:600 .75rem/1.6 var(--f-body);letter-spacing:.03em;color:var(--ink)}
+.kicker{font:600 .8rem/1.4 var(--f-body);color:var(--ink-soft);letter-spacing:.02em}
+.hand{font:600 1.55rem/1 var(--f-hand);color:var(--ink)}
+.prose{max-width:61.8ch}
+.prose p+p{margin-top:var(--sp-2)}
+.prose a,.link{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:700 1rem/1.2 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent)}
+.btn.small{padding:8px 16px;font-size:.875rem}
+.cta{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-bottom:var(--sp-3)}
+.filter{padding:9px 15px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:600 .85rem/1 var(--f-body);cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.filter .n{margin-left:6px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ---------- home ---------- */
+.hero{padding-block:var(--sp-5) var(--sp-6)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--sp-5);align-items:center}
+.hero h1{font-size:clamp(2.6rem,9vw,var(--t-3));margin-top:var(--sp-3);line-height:1}
+.hero h1 mark{display:inline-block;background:var(--accent);color:var(--ink);padding:0 .14em;border-radius:.14em;transform:rotate(-2deg)}
+.lede{margin-top:var(--sp-3);font-size:1.15rem;max-width:44ch}
+.latest h2{font-size:var(--t-1)}
+.latest ul{list-style:none;margin-top:var(--sp-2)}
+.latest li+li{border-top:1px solid var(--line)}
+.latest a{display:grid;gap:2px;padding:var(--sp-2) 0;text-decoration:none}
+.latest .item-title{font:700 1.1rem/1.3 var(--f-display)}
+.latest a:hover .item-title{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* ---------- about ---------- */
+.sec-head{display:grid;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.sec-head h2{font-size:clamp(1.9rem,5vw,var(--t-2))}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:var(--sp-5);align-items:start}
+.portrait{width:100%;aspect-ratio:1/1;border-radius:var(--radius-lg);object-fit:cover;display:grid;place-items:center;background:var(--accent);color:var(--ink);font:800 clamp(3rem,10vw,var(--t-3))/1 var(--f-display);letter-spacing:-.02em}
+.facts{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+.facts dt{font:700 .75rem/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.facts dd{font-weight:500}
+.sign{margin-top:var(--sp-3)}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:var(--sp-5);align-items:start}
+.contact .chips{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-3)}
+.rows{list-style:none}
+.row{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:var(--sp-2);align-items:center;padding:var(--sp-2) 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .lbl{font:700 .75rem/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.row .val{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.mail-alt{margin-top:var(--sp-2);font-size:.875rem;color:var(--ink-soft)}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2);padding-block:var(--sp-4);font-size:.875rem;color:var(--ink-soft)}
+
+/* ---------- halaman proporsi emas ---------- */
+.page-head{display:grid;gap:var(--sp-2);padding-block:var(--sp-5) var(--sp-4)}
+.page-head h2{font-size:clamp(2.1rem,7vw,var(--t-2))}
+.page-head p{max-width:61.8ch;color:var(--ink-soft);font-size:1.1rem}
+.split{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--sp-5);align-items:start;padding-bottom:var(--sp-6)}
+.aside{display:grid;gap:var(--sp-3);position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h) + var(--sp-3))}
+.aside h3{font-size:1.25rem;margin-bottom:var(--sp-2)}
+.aside ul{list-style:none}
+.aside li+li{border-top:1px solid var(--line)}
+.aside li a{display:block;padding:var(--sp-2) 0;text-decoration:none;font-weight:600}
+.aside li a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* writings */
+.post+.post{border-top:1px solid var(--line)}
+.post-link{display:block;padding:var(--sp-3) 0;text-decoration:none}
+.post:first-child .post-link{padding-top:0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);margin-bottom:var(--sp-1)}
+.post h3{font-size:clamp(1.3rem,4.5vw,var(--t-1))}
+.post p.ex{margin-top:var(--sp-1);color:var(--ink-soft);max-width:61.8ch}
+.post-link:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.back{display:inline-block;margin-bottom:var(--sp-3);font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.read h3{font-size:clamp(1.8rem,6vw,var(--t-2));margin-bottom:var(--sp-2)}
+.read .prose{margin-top:var(--sp-3);font-size:1.0625rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2);margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--line)}
+.pager a{font-weight:600;text-decoration:none;max-width:22rem}
+.pager a:hover span.t{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.pager small{display:block;color:var(--ink-soft);font-weight:500}
+.empty{color:var(--ink-soft)}
+
+/* portofolio */
+.pwrap{padding-bottom:var(--sp-6)}
+.cover{position:relative;aspect-ratio:1.618/1;max-width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:var(--sp-3);background-color:var(--base);background-image:repeating-linear-gradient(135deg,rgba(41,40,36,.07) 0 1px,transparent 1px 13px);overflow:hidden}
+.cover.hot{background-color:var(--accent)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .cv-year{font:700 .8rem/1 var(--f-body);letter-spacing:.1em}
+.cover .cv-cat{font:800 clamp(1.5rem,4vw,var(--t-1))/1 var(--f-display);letter-spacing:-.01em}
+.feature{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);background:var(--paper);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:var(--sp-4)}
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);padding:var(--sp-4);min-width:0}
+.info h3{font-size:clamp(1.5rem,4vw,var(--t-1))}
+.info dl{display:grid;gap:var(--sp-1);font-size:.925rem}
+.info dt{font:700 .7rem/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
+.pcard{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--radius-lg);overflow:hidden;min-width:0}
+.pcard .info{flex:1}
+.pcard .info h3{font-size:1.3rem}
+.pcard .info p{color:var(--ink-soft);font-size:.95rem}
+.cta-card{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--sp-4);align-items:center;margin-top:var(--sp-5)}
+.cta-card h3{font-size:var(--t-1)}
+.cta-card .tags{margin-top:var(--sp-2)}
+.cta-card .go{justify-self:start}
+
+/* journey */
+.tl{position:relative;list-style:none}
+.tl::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl-year{position:relative;padding-left:var(--sp-5);padding-bottom:var(--sp-3);font:700 var(--t-1)/1 var(--f-display)}
+.tl-item{position:relative;padding-left:var(--sp-5);padding-bottom:var(--sp-4)}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.tl-item.now::before{background:var(--accent)}
+.tl-item h4{font-size:1.3rem;margin-top:var(--sp-1)}
+.tl-item p{margin-top:var(--sp-1);color:var(--ink-soft);max-width:61.8ch}
+.tl-item p.out{color:var(--ink)}
+.tl-item p.out strong{font-weight:700}
+.meters{display:grid;gap:var(--sp-3);list-style:none}
+.meter-top{display:flex;justify-content:space-between;gap:var(--sp-2);font-weight:600}
+.meter-top span:last-child{font-variant-numeric:tabular-nums}
+.track{height:10px;margin-top:6px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ink);overflow:hidden}
+.fill{height:100%;width:var(--v);background:var(--accent);border-radius:99px}
+.meter small{display:block;margin-top:6px;color:var(--ink-soft)}
+.focus p.f{margin-top:var(--sp-1)}
+
+/* ---------- responsif ---------- */
+@media (max-width:900px){
+  .hero-grid,.split,.about,.contact,.feature,.cta-card{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:var(--sp-4)}
+  .aside{position:static}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section{padding-block:var(--sp-5)}
+  .hero{padding-block:var(--sp-4) var(--sp-5)}
+  .about,.contact{gap:var(--sp-4)}
+  .portrait{max-width:13rem}
+}
+@media (max-width:760px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;top:calc(100% + 8px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));flex-direction:column;gap:2px;padding:var(--sp-2);border-radius:var(--radius-lg);background:var(--paper);box-shadow:0 10px 32px rgba(41,40,36,.16)}
+  .nav.open{display:flex}
+  .nav a{padding:12px 13px;border-radius:var(--radius);font-size:1rem}
+  .nav a[aria-current="page"]{background:var(--tint)}
+}
+@media (max-width:600px){
+  .card{padding:var(--sp-3)}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row .lbl{grid-column:1/-1}
+  .tl-year,.tl-item{padding-left:var(--sp-4)}
+  .info{padding:var(--sp-3)}
+}
+</style>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#home"><span class="mono" id="brand-mono"></span><span id="brand-name"></span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#writings" data-nav="writings">Writings</a>
+      <a href="#portofolio" data-nav="portofolio">Portofolio</a>
+      <a href="#journey" data-nav="journey">Journey</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<div id="notice"></div>
+
+<main>
+  <div class="view" id="v-umum" tabindex="-1"></div>
+  <div class="view" id="v-writings" tabindex="-1" hidden></div>
+  <div class="view" id="v-portofolio" tabindex="-1" hidden></div>
+  <div class="view" id="v-journey" tabindex="-1" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p id="foot-text"></p>
+    <a href="#home" class="link">Kembali ke atas</a>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   KONTEN CATATAN RH — EDIT DI SINI
+   Semua teks situs ada di blok SITE ini. Ganti isinya, lalu publikasikan ulang.
+   Halaman menyusun dirinya sendiri dari data ini.
+
+   - Tanggal ditulis 'TAHUN-BULAN-HARI' (contoh '2026-12-20') atau 'TAHUN-BULAN'.
+   - Tulisan baru: salin satu blok {...} di 'tulisan', ubah slug, judul, isi.
+     'slug' dipakai untuk tautan (huruf kecil, angka, tanda hubung).
+   - Foto dan gambar sampul harus berupa data URI atau berkas yang ikut dipublikasikan.
+   - Setelah konten asli terisi, ubah tampilkanCatatanContoh menjadi false.
+   ========================================================================== */
+const SITE = {
+  tampilkanCatatanContoh: true,
+  nama: 'Catatan RH',
+  inisial: 'RH',
+  mulai: 2026,
+  tagline: 'Ruang pribadi untuk mencatat perjalanan dan perkembangan saya. Isinya tulisan, karya, dan jejak langkah dari waktu ke waktu.',
+
+  about: {
+    judul: 'Tentang saya',
+    foto: '',
+    paragraf: [
+      'Saya RH. Saya membuka Catatan RH untuk merekam apa yang saya kerjakan, pelajari, dan rasakan sepanjang jalan.',
+      'Di sini ada tulisan harian, karya yang sudah selesai, dan linimasa perkembangan. Semuanya ditulis apa adanya, supaya saya bisa melihat arah saya dan orang lain bisa mengenal cara kerja saya.',
+      'Kalau ada yang cocok dengan kebutuhan Anda, silakan hubungi saya.'
+    ],
+    fakta: [
+      { label: 'Fokus saat ini', isi: 'Membangun kebiasaan menulis dan merapikan portofolio' },
+      { label: 'Sedang dipelajari', isi: 'Menulis, mengelola proyek, berbicara di depan umum' },
+      { label: 'Terbuka untuk', isi: 'Kolaborasi dan proyek berbayar' }
+    ],
+    tandatangan: 'RH'
+  },
+
+  kontak: {
+    judul: 'Mari ngobrol',
+    pengantar: 'Terbuka untuk kerja sama, proyek berbayar, atau sekadar bertukar cerita. Kirim pesan singkat berisi siapa Anda dan apa yang ingin dikerjakan, nanti saya balas.',
+    email: 'emailkamu@contoh.com',
+    tautan: [
+      { nama: 'Instagram', url: 'https://www.instagram.com/' },
+      { nama: 'LinkedIn', url: 'https://www.linkedin.com/' }
+    ],
+    terbukaUntuk: ['Kolaborasi', 'Proyek berbayar', 'Undangan berbagi cerita']
+  },
+
+  tulisan: [
+    {
+      slug: 'kenapa-saya-mulai-mencatat',
+      judul: 'Kenapa saya mulai mencatat',
+      kategori: 'Refleksi',
+      tanggal: '2026-12-20',
+      pilihan: true,
+      ringkas: 'Banyak hal yang saya kerjakan hilang tanpa jejak. Catatan RH dibuka untuk menutup celah itu.',
+      isi: [
+        'Beberapa bulan terakhir saya sadar bahwa banyak hal yang saya kerjakan dan pelajari hilang begitu saja. Tidak ada jejaknya, jadi sulit melihat seberapa jauh saya sudah melangkah.',
+        'Catatan RH saya buka untuk menutup celah itu. Di sini saya menyimpan tulisan, karya, dan potongan perjalanan, supaya perkembangan saya bisa dilihat dari waktu ke waktu.',
+        'Aturan mainnya sederhana. Menulis tidak harus rapi, yang penting jujur dan rutin. Kalau satu catatan hanya dua paragraf, itu sudah cukup.',
+        'Mungkin suatu hari tempat ini juga menjadi etalase untuk pekerjaan saya. Untuk sekarang, tujuannya satu: punya rumah untuk semua catatan.'
+      ]
+    },
+    {
+      slug: 'belajar-pelan-pelan-tetap-belajar',
+      judul: 'Belajar pelan-pelan tetap belajar',
+      kategori: 'Belajar',
+      tanggal: '2026-12-08',
+      pilihan: true,
+      isi: [
+        'Dulu saya menganggap belajar harus cepat dan padat. Hasilnya sering berhenti di minggu kedua.',
+        'Sekarang saya belajar tiga puluh menit sehari, satu topik kecil, dan menutupnya dengan satu kalimat ringkasan.',
+        'Ritme ini terasa lambat, tetapi saya tidak lagi menunda. Setelah sebulan, catatan kecil itu sudah menumpuk menjadi bahan yang bisa saya pakai.'
+      ]
+    },
+    {
+      slug: 'rutinitas-pagi-yang-bisa-bertahan',
+      judul: 'Rutinitas pagi yang bisa bertahan',
+      kategori: 'Kebiasaan',
+      tanggal: '2026-11-23',
+      isi: [
+        'Rutinitas pagi yang panjang selalu gagal di hari ketiga. Jadi saya memangkasnya sampai tinggal tiga langkah.',
+        'Minum air, buka catatan, dan tulis satu prioritas hari itu. Semuanya selesai dalam sepuluh menit, bahkan di hari yang berantakan.',
+        'Yang saya pelajari, kebiasaan yang bertahan biasanya kebiasaan yang terlalu kecil untuk dilewatkan.'
+      ]
+    },
+    {
+      slug: 'catatan-dari-proyek-pertama',
+      judul: 'Catatan dari proyek pertama',
+      kategori: 'Proyek',
+      tanggal: '2026-10-30',
+      isi: [
+        'Proyek pertama saya selesai lebih lambat dari rencana. Saya menandai tiga penyebabnya supaya tidak terulang.',
+        'Pertama, ruang lingkup yang terus melebar. Kedua, saya jarang meminta masukan sebelum hasilnya jadi. Ketiga, saya tidak menulis catatan kemajuan, sehingga sulit melihat di mana waktu terbuang.',
+        'Proyek berikutnya akan dimulai dengan daftar batasan yang ditulis di hari pertama.'
+      ]
+    }
+  ],
+
+  portofolio: {
+    judul: 'Karya yang sudah selesai dan yang sedang berjalan.',
+    ajakan: 'Punya proyek atau ide kerja sama?',
+    proyek: [
+      {
+        judul: 'Catatan RH', kategori: 'Web', tahun: 2026, unggulan: true,
+        ringkas: 'Situs pribadi untuk menyimpan tulisan, karya, dan perjalanan dalam satu tempat yang mudah diperbarui.',
+        peran: 'Perancangan dan penulisan konten',
+        hasil: 'Satu rumah untuk semua catatan, siap berkembang menjadi etalase karya.',
+        alat: ['HTML', 'CSS', 'JavaScript'], tautan: '', gambar: ''
+      },
+      {
+        judul: 'Katalog produk digital', kategori: 'Desain', tahun: 2026,
+        ringkas: 'Katalog ringkas yang merapikan puluhan produk ke dalam satu alur baca yang jelas.',
+        peran: 'Tata letak dan penulisan',
+        hasil: 'Penawaran ke calon pelanggan jadi lebih cepat disusun.',
+        alat: ['Tata letak', 'Fotografi produk'], tautan: '', gambar: ''
+      },
+      {
+        judul: 'Buku catatan perjalanan', kategori: 'Tulisan', tahun: 2026,
+        ringkas: 'Kumpulan tulisan pendek dari perjalanan, disusun per tempat dan per hari.',
+        peran: 'Penulis dan penyunting',
+        hasil: 'Draf lengkap, siap dicetak terbatas.',
+        alat: ['Menulis', 'Penyuntingan'], tautan: '', gambar: ''
+      },
+      {
+        judul: 'Panduan awal untuk tim kecil', kategori: 'Tulisan', tahun: 2025,
+        ringkas: 'Dokumen sambutan yang menjelaskan cara kerja, alat, dan kebiasaan tim bagi anggota baru.',
+        peran: 'Penulis',
+        hasil: 'Anggota baru bisa mulai bekerja tanpa banyak bertanya.',
+        alat: ['Dokumentasi'], tautan: '', gambar: ''
+      }
+    ]
+  },
+
+  perjalanan: {
+    judul: 'Jejak langkah dari waktu ke waktu, termasuk yang belum rapi.',
+    fokus: 'Menulis satu catatan setiap minggu dan merapikan portofolio.',
+    entri: [
+      { tanggal: '2026-12-20', bab: 'Mulai', judul: 'Membuka Catatan RH', isi: 'Rumah baru untuk semua catatan sudah berdiri. Isinya masih sedikit, tetapi arahnya jelas.', hasil: 'Situs pribadi pertama dengan tulisan, portofolio, dan linimasa.' },
+      { tanggal: '2026-10', bab: 'Karya', judul: 'Menyelesaikan proyek pertama', isi: 'Selesai lebih lambat dari rencana. Pelajarannya saya tulis supaya proyek berikutnya lebih terukur.', hasil: 'Daftar batasan proyek untuk dipakai di hari pertama.' },
+      { tanggal: '2026-07', bab: 'Belajar', judul: 'Belajar dengan jadwal tetap', isi: 'Berhenti belajar maraton. Saya pindah ke sesi pendek setiap hari dan mencatat satu kalimat ringkasan.', hasil: '' },
+      { tanggal: '2026-03', bab: 'Pribadi', judul: 'Menetapkan arah tahun ini', isi: 'Memilih tiga hal yang ingin saya perdalam dan melepas sisanya.', hasil: '' },
+      { tanggal: '2025-11', bab: 'Pribadi', judul: 'Titik awal', isi: 'Mulai sadar bahwa perkembangan yang tidak dicatat sulit dihargai.', hasil: '' }
+    ],
+    perkembangan: [
+      { nama: 'Menulis rutin', persen: 40, catatan: 'Satu catatan per minggu.' },
+      { nama: 'Mengelola proyek', persen: 55, catatan: 'Sedang membiasakan daftar batasan.' },
+      { nama: 'Berbicara di depan umum', persen: 25, catatan: 'Baru mulai latihan kecil.' }
+    ]
+  }
+};
+
+/* ==========================================================================
+   MESIN HALAMAN — biasanya tidak perlu diubah
+   ========================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const e = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+function tgl(s, panjang) {
+  const p = String(s || '').split('-').map(Number);
+  if (!p[0]) return '';
+  const nama = (panjang ? BULAN : BLN)[(p[1] || 1) - 1];
+  return p[2] ? p[2] + ' ' + nama + ' ' + p[0] : nama + ' ' + p[0];
+}
+const urutTgl = (a, b) => String(b.tanggal).localeCompare(String(a.tanggal));
+const menit = t => Math.max(1, Math.round(t.isi.join(' ').split(/\s+/).length / 200));
+const potong = (s, n) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s;
+const ringkasan = t => t.ringkas || potong(t.isi[0] || '', 150);
+const tampilUrl = u => { try { const x = new URL(u); return x.host.replace(/^www\./, '') + x.pathname.replace(/\/$/, ''); } catch (_) { return u; } };
+
+const state = { cat: 'Semua', pcat: 'Semua' };
+const UMUM = ['home', 'about', 'contact'];
+let current = { view: 'umum', section: 'home', slug: null };
+
+/* ---------- Home, About, Contact (satu halaman) ---------- */
+function renderUmum() {
+  const t = [...SITE.tulisan].sort(urutTgl)[0];
+  const p = [...SITE.portofolio.proyek].sort((a, b) => b.tahun - a.tahun)[0];
+  const j = [...SITE.perjalanan.entri].sort(urutTgl)[0];
+  const terbaru = [
+    t && { jenis: 'Tulisan', judul: t.judul, tgl: tgl(t.tanggal), href: '#tulisan-' + t.slug },
+    p && { jenis: 'Portofolio', judul: p.judul, tgl: String(p.tahun), href: '#portofolio' },
+    j && { jenis: 'Perjalanan', judul: j.judul, tgl: tgl(j.tanggal), href: '#journey' }
+  ].filter(Boolean);
+
+  const a = SITE.about, k = SITE.kontak;
+  const nama = e(SITE.nama).replace(e(SITE.inisial), m => '<mark>' + m + '</mark>');
+
+  $('#v-umum').innerHTML = `
+  <section class="sec hero wrap" id="home">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Catatan pribadi sejak ${e(SITE.mulai)}</p>
+        <h1>${nama}</h1>
+        <p class="lede">${e(SITE.tagline)}</p>
+        <div class="cta">
+          <a class="btn primary" href="#writings">Baca tulisan</a>
+          <a class="btn" href="#journey">Lihat perjalanan</a>
+        </div>
+      </div>
+      <aside class="card latest" aria-labelledby="latest-h">
+        <span class="hand" aria-hidden="true">yang terbaru</span>
+        <h2 id="latest-h">Baru dicatat</h2>
+        <ul>
+          ${terbaru.map(x => `<li><a href="${e(x.href)}"><span class="kicker">${e(x.jenis)} · ${e(x.tgl)}</span><span class="item-title">${e(x.judul)}</span></a></li>`).join('')}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec section wrap" id="about">
+    <div class="sec-head">
+      <p class="eyebrow">About</p>
+      <h2>${e(a.judul)}</h2>
+    </div>
+    <div class="card about">
+      <div>
+        ${a.foto ? `<img class="portrait" src="${e(a.foto)}" alt="Foto ${e(SITE.nama)}">` : `<div class="portrait" aria-hidden="true">${e(SITE.inisial)}</div>`}
+        <dl class="facts">
+          ${a.fakta.map(f => `<div><dt>${e(f.label)}</dt><dd>${e(f.isi)}</dd></div>`).join('')}
+        </dl>
+      </div>
+      <div>
+        <div class="prose">${a.paragraf.map(x => `<p>${e(x)}</p>`).join('')}</div>
+        <p class="hand sign">${e('— ' + a.tandatangan)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec section wrap" id="contact">
+    <div class="sec-head">
+      <p class="eyebrow">Contact</p>
+      <h2>${e(k.judul)}</h2>
+    </div>
+    <div class="card contact">
+      <div>
+        <p class="prose">${e(k.pengantar)}</p>
+        <div class="chips">${k.terbukaUntuk.map(x => `<span class="chip">${e(x)}</span>`).join('')}</div>
+      </div>
+      <div>
+        <ul class="rows">
+          <li class="row">
+            <span class="lbl">Email</span>
+            <span class="val" id="email-val">${e(k.email)}</span>
+            <button class="btn small" type="button" data-copy="${e(k.email)}">Salin</button>
+          </li>
+          ${k.tautan.map(x => `<li class="row"><span class="lbl">${e(x.nama)}</span><a class="val link" href="${e(x.url)}" target="_blank" rel="noopener">${e(tampilUrl(x.url))}</a><span></span></li>`).join('')}
+        </ul>
+        <p class="mail-alt">Tombol salin menyimpan alamat email ke clipboard. <a class="link" href="mailto:${e(k.email)}">Buka aplikasi email</a> juga bisa dicoba.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- Writings ---------- */
+function renderWritings(slug) {
+  const semua = [...SITE.tulisan].sort(urutTgl);
+  const cats = ['Semua', ...new Set(semua.map(x => x.kategori))];
+  const pilihan = semua.filter(x => x.pilihan);
+  const post = slug ? semua.find(x => x.slug === slug) : null;
+
+  let main;
+  if (post) {
+    const i = semua.indexOf(post);
+    const baru = semua[i - 1], lama = semua[i + 1];
+    main = `<article class="card read">
+      <a class="back" href="#writings">← Semua tulisan</a>
+      <div class="meta"><span class="chip">${e(post.kategori)}</span><span class="kicker">${e(tgl(post.tanggal, true))} · ± ${menit(post)} menit baca</span></div>
+      <h3>${e(post.judul)}</h3>
+      <div class="prose">${post.isi.map(x => `<p>${e(x)}</p>`).join('')}</div>
+      <nav class="pager" aria-label="Tulisan lain">
+        ${lama ? `<a href="#tulisan-${e(lama.slug)}"><small>← Lebih lama</small><span class="t">${e(lama.judul)}</span></a>` : '<span></span>'}
+        ${baru ? `<a href="#tulisan-${e(baru.slug)}" style="text-align:right"><small>Lebih baru →</small><span class="t">${e(baru.judul)}</span></a>` : ''}
+      </nav>
+    </article>`;
+  } else {
+    const daftar = state.cat === 'Semua' ? semua : semua.filter(x => x.kategori === state.cat);
+    main = `<div class="card">
+      <div class="filters" role="group" aria-label="Filter kategori">
+        ${cats.map(c => `<button class="filter" type="button" data-cat="${e(c)}" aria-pressed="${c === state.cat}">${e(c)}<span class="n">${c === 'Semua' ? semua.length : semua.filter(x => x.kategori === c).length}</span></button>`).join('')}
+      </div>
+      ${daftar.length ? daftar.map(x => `<article class="post">
+        <a class="post-link" href="#tulisan-${e(x.slug)}">
+          <div class="meta"><span class="chip">${e(x.kategori)}</span><span class="kicker">${e(tgl(x.tanggal))} · ± ${menit(x)} menit baca</span></div>
+          <h3>${e(x.judul)}</h3>
+          <p class="ex">${e(ringkasan(x))}</p>
+        </a>
+      </article>`).join('') : '<p class="empty">Belum ada tulisan di kategori ini.</p>'}
+    </div>`;
+  }
+
+  $('#v-writings').innerHTML = `
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Writings</p>
+      <h2>Tulisan dan catatan</h2>
+      <p>Hal-hal yang saya pikirkan, pelajari, dan coba jalani. Ditulis pendek dan apa adanya.</p>
+    </header>
+    <div class="split">
+      <div>${main}</div>
+      <aside class="aside">
+        ${pilihan.length ? `<div class="card"><h3>Pilihan</h3><ul>${pilihan.map(x => `<li><a href="#tulisan-${e(x.slug)}">${e(x.judul)}</a></li>`).join('')}</ul></div>` : ''}
+        <div class="card"><span class="hand" aria-hidden="true">di balik tulisan</span><h3>Perjalanan saya</h3><p style="margin-bottom:var(--sp-2)">Setiap tulisan punya cerita di belakangnya. Lihat linimasanya.</p><a class="btn small" href="#journey">Buka Journey</a></div>
+      </aside>
+    </div>
+  </div>`;
+}
+
+/* ---------- Portofolio ---------- */
+function coverHtml(p, hot) {
+  return `<div class="cover${hot ? ' hot' : ''}">
+    ${p.gambar ? `<img src="${e(p.gambar)}" alt="">` : ''}
+    <span class="cv-year">${e(p.tahun)}</span>
+    <span class="cv-cat">${e(p.kategori)}</span>
+  </div>`;
+}
+function infoHtml(p, besar) {
+  return `<div class="info">
+    <div class="tags">${(p.alat || []).map(x => `<span class="chip">${e(x)}</span>`).join('')}</div>
+    <h3>${e(p.judul)}</h3>
+    <p>${e(p.ringkas)}</p>
+    ${besar ? `<dl><div><dt>Peran</dt><dd>${e(p.peran)}</dd></div><div><dt>Hasil</dt><dd>${e(p.hasil)}</dd></div></dl>` : `<p><strong>Peran:</strong> ${e(p.peran)}</p>`}
+    ${p.tautan ? `<a class="btn small" href="${e(p.tautan)}" target="_blank" rel="noopener">Lihat proyek ↗</a>` : ''}
+  </div>`;
+}
+function renderPortofolio() {
+  const P = SITE.portofolio;
+  const cats = ['Semua', ...new Set(P.proyek.map(x => x.kategori))];
+  const list = state.pcat === 'Semua' ? P.proyek : P.proyek.filter(x => x.kategori === state.pcat);
+  const feat = list.find(x => x.unggulan);
+  const sisa = list.filter(x => x !== feat);
+
+  $('#v-portofolio').innerHTML = `
+  <div class="wrap pwrap">
+    <header class="page-head">
+      <p class="eyebrow">Portofolio</p>
+      <h2>Karya pilihan</h2>
+      <p>${e(P.judul)}</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter kategori">
+      ${cats.map(c => `<button class="filter" type="button" data-pcat="${e(c)}" aria-pressed="${c === state.pcat}">${e(c)}<span class="n">${c === 'Semua' ? P.proyek.length : P.proyek.filter(x => x.kategori === c).length}</span></button>`).join('')}
+    </div>
+    ${feat ? `<article class="feature">${coverHtml(feat, true)}${infoHtml(feat, true)}</article>` : ''}
+    ${sisa.length ? `<div class="pgrid">${sisa.map(x => `<article class="pcard">${coverHtml(x, false)}${infoHtml(x, false)}</article>`).join('')}</div>` : ''}
+    ${!list.length ? '<p class="empty">Belum ada karya di kategori ini.</p>' : ''}
+    <section class="card cta-card" aria-labelledby="cta-h">
+      <div>
+        <h3 id="cta-h">${e(P.ajakan)}</h3>
+        <div class="tags">${SITE.kontak.terbukaUntuk.map(x => `<span class="chip">${e(x)}</span>`).join('')}</div>
+      </div>
+      <a class="btn primary go" href="#contact">Hubungi saya</a>
+    </section>
+  </div>`;
+}
+
+/* ---------- Journey ---------- */
+function renderJourney() {
+  const J = SITE.perjalanan;
+  const entri = [...J.entri].sort(urutTgl);
+  let tahun = null, html = '';
+  entri.forEach((x, i) => {
+    const y = String(x.tanggal).slice(0, 4);
+    if (y !== tahun) { tahun = y; html += `<li class="tl-year" aria-hidden="true">${e(y)}</li>`; }
+    html += `<li class="tl-item${i === 0 ? ' now' : ''}">
+      <div class="meta"><span class="kicker">${e(tgl(x.tanggal, true))}</span><span class="chip">${e(x.bab)}</span>${i === 0 ? '<span class="hand" aria-hidden="true">yang terbaru</span>' : ''}</div>
+      <h4>${e(x.judul)}</h4>
+      <p>${e(x.isi)}</p>
+      ${x.hasil ? `<p class="out"><strong>Hasil.</strong> ${e(x.hasil)}</p>` : ''}
+    </li>`;
+  });
+
+  $('#v-journey').innerHTML = `
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Journey</p>
+      <h2>Perjalanan dan perkembangan</h2>
+      <p>${e(J.judul)}</p>
+    </header>
+    <div class="split">
+      <div class="card"><ol class="tl">${html}</ol></div>
+      <aside class="aside">
+        <div class="card">
+          <h3>Perkembangan</h3>
+          <ul class="meters">
+            ${J.perkembangan.map(m => `<li class="meter">
+              <div class="meter-top"><span>${e(m.nama)}</span><span>${e(m.persen)}%</span></div>
+              <div class="track" role="progressbar" aria-label="${e(m.nama)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${e(m.persen)}"><div class="fill" style="--v:${Math.max(0, Math.min(100, Number(m.persen) || 0))}%"></div></div>
+              ${m.catatan ? `<small>${e(m.catatan)}</small>` : ''}
+            </li>`).join('')}
+          </ul>
+        </div>
+        <div class="card focus">
+          <span class="hand" aria-hidden="true">sedang dijalani</span>
+          <h3>Fokus sekarang</h3>
+          <p class="f">${e(J.fokus)}</p>
+        </div>
+      </aside>
+    </div>
+  </div>`;
+}
+
+/* ---------- Navigasi dan rute ---------- */
+function setActive(name) {
+  $$('[data-nav]').forEach(a => {
+    if (a.dataset.nav === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+function parseHash() {
+  const h = decodeURIComponent((location.hash || '#home').slice(1));
+  if (UMUM.includes(h)) return { view: 'umum', section: h, slug: null };
+  if (h === 'writings') return { view: 'writings', section: null, slug: null };
+  if (h.indexOf('tulisan-') === 0) return { view: 'writings', section: null, slug: h.slice(8) };
+  if (h === 'portofolio') return { view: 'portofolio', section: null, slug: null };
+  if (h === 'journey') return { view: 'journey', section: null, slug: null };
+  return { view: 'umum', section: 'home', slug: null };
+}
+function route() {
+  const r = parseHash();
+  const prev = current.view;
+  current = r;
+  ['umum', 'writings', 'portofolio', 'journey'].forEach(v => { $('#v-' + v).hidden = v !== r.view; });
+  if (r.view === 'writings') renderWritings(r.slug);
+  if (r.view === 'portofolio') renderPortofolio();
+  if (r.view === 'journey') renderJourney();
+  setActive(r.view === 'umum' ? r.section : r.view);
+  closeMenu();
+  if (r.view === 'umum') {
+    const el = document.getElementById(r.section);
+    if (r.section === 'home' || !el) window.scrollTo({ top: 0, left: 0, behavior: prev === 'umum' ? 'smooth' : 'instant' });
+    else el.scrollIntoView({ block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+}
+
+/* menu seluler */
+function closeMenu() { $('#nav').classList.remove('open'); $('#menu-btn').setAttribute('aria-expanded', 'false'); }
+
+/* penanda bagian aktif saat menggulir halaman umum */
+let ticking = false;
+function onScroll() {
+  if (ticking || current.view !== 'umum') return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const batas = 64 + 120;
+    let aktif = 'home';
+    UMUM.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= batas) aktif = id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) aktif = 'contact';
+    setActive(aktif);
+  });
+}
+
+/* salin email */
+async function salin(btn) {
+  const teks = btn.dataset.copy, awal = btn.textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(teks); ok = true; } catch (_) {}
+  if (!ok) {
+    const n = $('#email-val');
+    if (n) { const rg = document.createRange(); rg.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); }
+  }
+  btn.textContent = ok ? 'Tersalin' : 'Teks terpilih';
+  setTimeout(() => { btn.textContent = awal; }, 2000);
+}
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('a,button');
+  if (!t) return;
+  if (t.id === 'menu-btn') {
+    const buka = $('#nav').classList.toggle('open');
+    t.setAttribute('aria-expanded', String(buka));
+    return;
+  }
+  if (t.dataset.copy) { salin(t); return; }
+  if (t.dataset.cat) { state.cat = t.dataset.cat; renderWritings(null); return; }
+  if (t.dataset.pcat) { state.pcat = t.dataset.pcat; renderPortofolio(); return; }
+  if (t.tagName === 'A' && t.getAttribute('href') === location.hash && t.getAttribute('href').charAt(0) === '#') { ev.preventDefault(); route(); }
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMenu(); });
+window.addEventListener('hashchange', route);
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* mulai */
+$('#brand-mono').textContent = SITE.inisial;
+$('#brand-name').textContent = SITE.nama;
+$('#foot-text').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.nama;
+if (SITE.tampilkanCatatanContoh) {
+  $('#notice').innerHTML = '<div class="notice" role="note"><div class="wrap">Konten di situs ini masih contoh. Ganti dengan ceritamu sebelum dibagikan.</div></div>';
+}
+renderUmum();
+route();
+</script>
